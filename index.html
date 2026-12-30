@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adori's Dominion</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --gold: #e9c58a;
+    --purple: #a85cff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #100a18;
+    color: #f4e9f8;
+    font: 16px system-ui, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 32px 16px 20px;
+    background: radial-gradient(ellipse at top, #521632, #170b23 65%);
+    border-bottom: 1px solid #977344;
+}
+
+.crest {
+    font-size: 48px;
+    color: var(--gold);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 76px);
+    margin: 0;
+    text-shadow: 0 3px 18px #000;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px;
+    background: #160e20;
+    border-bottom: 1px solid #977344;
+}
+
+a {
+    color: var(--gold);
+}
+
+nav a, .button {
+    padding: 12px 20px;
+    border: 1px solid #987344;
+    text-decoration: none;
+    background: linear-gradient(135deg, #35144b, #240e24);
+    border-radius: 4px;
+}
+
+a:hover, a:focus-visible {
+    background: #54236b;
+    outline: 2px solid var(--gold);
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 420px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 60px 20px;
+    background:
+        radial-gradient(ellipse at 50% 85%, #7d2590 0, transparent 55%),
+        linear-gradient(#210c30, #460e32 65%, #100a18);
+}
+
+.gate {
+    position: absolute;
+    z-index: -1;
+    inset: 25px 15% 0;
+    border: 18px double #73546f;
+    border-bottom: 0;
+    border-radius: 48% 48% 0 0;
+    box-shadow: 0 0 45px #b64cff55, inset 0 0 50px #000;
+}
+
+.banner {
+    position: absolute;
+    top: 0;
+    width: clamp(35px, 8vw, 100px);
+    height: 160px;
+    background: linear-gradient(90deg, #3e081d, #8c2042, #3e081d);
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+    color: var(--gold);
+    font-size: 32px;
+    padding-top: 30px;
+}
+
+.left {
+    left: 5%;
+}
+
+.right {
+    right: 5%;
+}
+
+.hero h2 {
+    font-size: clamp(32px, 6vw, 64px);
+    margin: 0;
+    text-shadow: 0 3px 12px #000;
+}
+
+.hero p {
+    max-width: 520px;
+    margin: 20px auto 32px;
+    line-height: 1.6;
+}
+
+.eyebrow {
+    letter-spacing: .2em;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: auto;
+    padding: 36px 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.panel {
+    padding: 24px;
+    border: 1px solid #73546f;
+    background: linear-gradient(135deg, #24132f, #1a101f);
+    border-radius: 6px;
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.panel p {
+    line-height: 1.6;
+    color: #e0cfe8;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #73546f;
+    color: #c5adc9;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+    <div class="crest" aria-hidden="true">♛</div>
+    <h1>Adori's Dominion</h1>
+    <p class="eyebrow">THE REALM AWAITS</p>
+</header>
+
+<nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#rpg">RPG</a>
+    <a href="#hall">Hall of Fame</a>
+    <a href="#lore">Lore</a>
+    <a href="#merch">Merch</a>
+    <a href="#community">Community</a>
+</nav>
+
+<main>
+
+    <section class="hero">
+
+        <div class="gate" aria-hidden="true"></div>
+        <div class="banner left" aria-hidden="true">♛</div>
+        <div class="banner right" aria-hidden="true">♛</div>
+
+        <div>
+            <p class="eyebrow">WELCOME, TRAVELER</p>
+            <h2>Enter the Dominion</h2>
+            <p>
+                A realm of horror, adventure and community.
+                Join Adori on stream and become part of the story.
+            </p>
+            <a class="button" href="#community">
+                Join the Dominion
+            </a>
+        </div>
+
+    </section>
+
+    <div class="wrap">
+
+        <h2>Explore the Realm</h2>
+
+        <div class="grid">
+
+            <section class="panel" id="rpg">
+                <h3>⚔ The Dominion RPG</h3>
+                <p>
+                    A new world is taking shape.
+                    The adventure is in development.
+                </p>
+            </section>
+
+            <section class="panel" id="hall">
+                <h3>♛ Hall of Fame</h3>
+                <p>
+                    Honor the realm's most loyal members.
+                    Website rankings are coming soon.
+                </p>
+            </section>
+
+            <section class="panel" id="lore">
+                <h3>✦ Chronicles of the Dominion</h3>
+                <p>
+                    Discover the history and secrets of the realm.
+                    More lore coming soon.
+                </p>
+            </section>
+
+            <section class="panel" id="merch">
+                <h3>Merch</h3>
+                <p>Royal wares are coming soon.</p>
+            </section>
+
+        </div>
+
+        <section id="community">
+
+            <h2>Join the Community</h2>
+
+            <p>
+                Watch Adori live and explore the latest adventures.
+            </p>
+
+            <div class="links">
+
+                <a class="button"
+                   href="https://www.twitch.tv/adoriorrttv">
+                    Twitch
+                </a>
+
+                <a class="button"
+                   href="https://www.youtube.com/@Adoriorrttv">
+                    YouTube
+                </a>
+
+            </div>
+
+            <p>TikTok, Instagram and Discord links coming soon.</p>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Adori's Dominion
+</footer>
+
+</body>
+</html>
