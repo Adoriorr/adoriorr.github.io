@@ -6,247 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adori's Dominion</title>
 
-<style>
-:root {
-    color-scheme: dark;
-    --gold: #e9c58a;
-    --purple: #a85cff;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: #100a18;
-    color: #f4e9f8;
-    font: 16px system-ui, sans-serif;
-}
-
-header {
-    text-align: center;
-    padding: 32px 16px 20px;
-    background: radial-gradient(ellipse at top, #521632, #170b23 65%);
-    border-bottom: 1px solid #977344;
-}
-
-.crest {
-    font-size: 48px;
-    color: var(--gold);
-}
-
-h1, h2, h3 {
-    font-family: Georgia, serif;
-    color: var(--gold);
-}
-
-h1 {
-    font-size: clamp(36px, 7vw, 76px);
-    margin: 0;
-    text-shadow: 0 3px 18px #000;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 16px;
-    background: #160e20;
-    border-bottom: 1px solid #977344;
-}
-
-a {
-    color: var(--gold);
-}
-
-nav a, .button {
-    padding: 12px 20px;
-    border: 1px solid #987344;
-    text-decoration: none;
-    background: linear-gradient(135deg, #35144b, #240e24);
-    border-radius: 4px;
-}
-
-a:hover, a:focus-visible {
-    background: #54236b;
-    outline: 2px solid var(--gold);
-}
-
-.hero {
-    position: relative;
-    isolation: isolate;
-    min-height: 420px;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    overflow: hidden;
-    padding: 60px 20px;
-    background:
-        radial-gradient(ellipse at 50% 85%, #7d2590 0, transparent 55%),
-        linear-gradient(#210c30, #460e32 65%, #100a18);
-}
-
-.gate {
-    position: absolute;
-    z-index: -1;
-    inset: 25px 15% 0;
-    border: 18px double #73546f;
-    border-bottom: 0;
-    border-radius: 48% 48% 0 0;
-    box-shadow: 0 0 45px #b64cff55, inset 0 0 50px #000;
-}
-
-.banner {
-    position: absolute;
-    top: 0;
-    width: clamp(35px, 8vw, 100px);
-    height: 160px;
-    background: linear-gradient(90deg, #3e081d, #8c2042, #3e081d);
-    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
-    color: var(--gold);
-    font-size: 32px;
-    padding-top: 30px;
-}
-
-.left {
-    left: 5%;
-}
-
-.right {
-    right: 5%;
-}
-
-.hero h2 {
-    font-size: clamp(32px, 6vw, 64px);
-    margin: 0;
-    text-shadow: 0 3px 12px #000;
-}
-
-.hero p {
-    max-width: 520px;
-    margin: 20px auto 32px;
-    line-height: 1.6;
-}
-
-.eyebrow {
-    letter-spacing: .2em;
-    color: var(--gold);
-    font-size: 12px;
-}
-
-.wrap {
-    max-width: 1100px;
-    margin: auto;
-    padding: 36px 20px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-}
-
-.panel {
-    padding: 24px;
-    border: 1px solid #73546f;
-    background: linear-gradient(135deg, #24132f, #1a101f);
-    border-radius: 6px;
-}
-
-.panel h3 {
-    margin-top: 0;
-}
-
-.panel p {
-    line-height: 1.6;
-    color: #e0cfe8;
-}
-
-.links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    border-top: 1px solid #73546f;
-    color: #c5adc9;
-}
-
-section {
-    scroll-margin-top: 20px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-/* Website V2: cinematic entrance and manual featured carousel */
-:root { --feature-height: clamp(420px, 43vw, 560px); }
-[hidden] { display: none !important; }
-.feature-carousel { position: relative; isolation: isolate; background: #100a18; border-bottom: 1px solid #73546f; }
-.feature-slide { min-height: var(--feature-height); }
-.feature-slide .hero { min-height: var(--feature-height); padding-inline: clamp(58px, 10vw, 125px); }
-.teaser-slide { height: var(--feature-height); background: #000; position: relative; }
-.teaser-shell { position: relative; height: 100%; width: 100%; background: #000; overflow: hidden; }
-.teaser-shell video { display: block; height: 100%; width: 100%; object-fit: contain; background: #000; }
-.feature-controls { pointer-events: none; position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; z-index: 5; }
-.feature-arrow, .feature-dot, .cinema-button {
-    font: inherit; cursor: pointer; color: var(--gold);
-    border: 1px solid #987344; background: rgba(19, 11, 29, .90);
-    box-shadow: 0 4px 20px #0006;
-}
-.feature-arrow { pointer-events: auto; font-size: 27px; width: 44px; height: 52px; border-radius: 4px; display: grid; place-items: center; }
-.feature-arrow:hover, .cinema-button:hover, .feature-dot:hover { background: #54236b; }
-.feature-arrow:focus-visible, .cinema-button:focus-visible, .feature-dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.feature-meta { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px; background: #160e20; border-top: 1px solid #73546f; }
-.feature-dot { width: 11px; height: 11px; padding: 0; border-radius: 50%; background: transparent; box-shadow: none; }
-.feature-dot[aria-current="true"] { background: var(--gold); }
-.feature-label { font-size: 12px; color: #d7bfdd; }
-.feature-replay { position: absolute; z-index: 2; top: 14px; right: 14px; }
-.cinema-button { padding: 10px 15px; border-radius: 4px; font-weight: 600; font-size: 13px; }
-.cinema-controls { display: none; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
-.cinema-controls .cinema-button { pointer-events: auto; }
-.intro-sound { position: absolute; top: max(18px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); }
-.intro-skip { position: absolute; top: max(18px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); }
-.intro-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--gold); font-size: 18px; padding: 16px 24px; }
-.intro-active { overflow: hidden; }
-.teaser-shell.is-intro { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 100; }
-.teaser-shell.is-intro .cinema-controls { display: block; }
-.teaser-shell.is-intro .feature-replay { display: none; }
-.teaser-shell.is-docking { position: fixed; z-index: 100; transition: top .95s cubic-bezier(.22,.8,.25,1), left .95s cubic-bezier(.22,.8,.25,1), width .95s cubic-bezier(.22,.8,.25,1), height .95s cubic-bezier(.22,.8,.25,1); }
-.teaser-shell.is-docking .cinema-controls, .teaser-shell.is-docking .feature-replay { display: none; }
-.feature-carousel:has(.teaser-shell.is-intro), .feature-carousel:has(.teaser-shell.is-docking) { isolation: auto; }
-.youtube-feature { min-height: var(--feature-height); display: grid; align-content: center; justify-items: center; padding: 24px clamp(56px, 8vw, 110px); background: radial-gradient(ellipse at bottom, #462050, #160b21 65%); }
-.youtube-feature h2 { margin: 0 0 18px; font-size: clamp(25px, 4vw, 38px); text-align: center; }
-.youtube-frame { width: min(100%, 820px); aspect-ratio: 16/9; background: #08050d; border: 1px solid #73546f; overflow: hidden; display: grid; place-items: center; }
-.youtube-frame iframe { border: 0; width: 100%; height: 100%; }
-.youtube-feature .feature-channel { margin-top: 13px; text-align: center; font-size: 13px; }
-@media (max-width: 600px) {
-    :root { --feature-height: 420px; }
-    .feature-controls { padding-inline: 6px; }
-    .feature-arrow { width: 34px; height: 44px; font-size: 22px; }
-    .feature-slide .hero { padding: 48px 48px; }
-    .feature-replay { top: 10px; right: 10px; }
-    .youtube-feature { padding-inline: 46px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .teaser-shell.is-docking { transition: none; }
-}
-/* The carousel remains usable without JavaScript. */
-noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: center; }
-
-</style>
+<link rel="stylesheet" href="assets/dominion.css">
 </head>
 
 <body>
@@ -258,12 +18,12 @@ noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: cen
 </header>
 
 <nav aria-label="Main navigation">
-    <a href="#home">Home</a>
-    <a href="#rpg">RPG</a>
-    <a href="#hall">Hall of Fame</a>
-    <a href="#lore">Lore</a>
-    <a href="#merch">Merch</a>
-    <a href="#community">Community</a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="rift.html">The Rift</a>
+    <a href="hall-of-fame.html">Hall of Fame</a>
+    <a href="lore.html">Lore</a>
+    <a href="merch.html">Merch</a>
+    <a href="community.html">Community</a>
 </nav>
 
 <main>
@@ -301,7 +61,7 @@ noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: cen
                 A realm of horror, adventure and community.
                 Join Adori on stream and become part of the story.
             </p>
-            <a class="button" href="#community">
+            <a class="button" href="community.html">
                 Join the Dominion
             </a>
         </div>
@@ -314,7 +74,7 @@ noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: cen
                 <div class="youtube-feature">
                     <h2>Featured on YouTube</h2>
                     <div class="youtube-frame" id="youtube-frame"></div>
-                    <a class="feature-channel" id="youtube-watch" href="https://www.youtube.com/@Adoriorrttv" target="_blank" rel="noopener">Watch on YouTube</a>
+                    <a class="feature-channel" id="youtube-watch" href="https://www.youtube.com/@Adoriorr" target="_blank" rel="noopener">Watch on YouTube</a>
                 </div>
             </div>
         </div>
@@ -326,7 +86,7 @@ noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: cen
             <span class="feature-label" id="feature-label" aria-live="polite">The Fractured Rift</span>
             <div id="feature-dots" style="display:flex;gap:9px"></div>
         </div>
-        <noscript><p class="no-js">Enable JavaScript for the interactive carousel. <a href="#community">Join the community</a>.</p></noscript>
+        <noscript><p class="no-js">Enable JavaScript for the interactive carousel. <a href="community.html">Join the community</a>.</p></noscript>
     </section>
 
     <div class="wrap">
@@ -334,36 +94,22 @@ noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: cen
         <h2>Explore the Realm</h2>
 
         <div class="grid">
-
-            <section class="panel" id="rpg">
-                <h3>⚔ RPG in Development</h3>
-                <p>
-                    A new world is taking shape.
-                    The adventure is in development.
-                </p>
-            </section>
-
-            <section class="panel" id="hall">
+            <a class="panel" href="rift.html">
+                <h3>✦ The Rift</h3>
+                <p>Something stirs beyond the veil. The realm will never be the same.</p>
+            </a>
+            <a class="panel" href="hall-of-fame.html">
                 <h3>♛ Hall of Fame</h3>
-                <p>
-                    Honor the realm's most loyal members.
-                    Website rankings are coming soon.
-                </p>
-            </section>
-
-            <section class="panel" id="lore">
+                <p>Honor the realm's most loyal members. View the community loyalty rankings.</p>
+            </a>
+            <a class="panel" href="lore.html">
                 <h3>✦ Chronicles of the Dominion</h3>
-                <p>
-                    Discover the history and secrets of the realm.
-                    More lore coming soon.
-                </p>
-            </section>
-
-            <section class="panel" id="merch">
+                <p>Discover the story behind the Dominion.</p>
+            </a>
+            <a class="panel" href="merch.html">
                 <h3>Merch</h3>
-                <p>Royal wares are coming soon.</p>
-            </section>
-
+                <p>Royal Wares are coming soon.</p>
+            </a>
         </div>
 
         <section id="community">
@@ -382,13 +128,13 @@ noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: cen
                 </a>
 
                 <a class="button"
-                   href="https://www.youtube.com/@Adoriorrttv">
+                   href="https://www.youtube.com/@Adoriorr">
                     YouTube
                 </a>
 
             </div>
 
-            <p>TikTok, Instagram and Discord links coming soon.</p>
+            <p><a href="community.html">Explore all official platforms</a></p>
 
         </section>
 
@@ -401,217 +147,7 @@ noscript .no-js { margin: 0; padding: 12px; background: #160e20; text-align: cen
 </footer>
 
 
-<script>
-(() => {
-    'use strict';
-
-    // FEATURED CONTENT: update the 11-character ID to switch the YouTube feature.
-    const FEATURED_YOUTUBE = '9brVRKPdI6Y';
-    const SEEN_KEY = 'adoris-dominion-intro-v11-seen';
-    const carousel = document.getElementById('featured');
-    const slides = [...carousel.querySelectorAll('.feature-slide')];
-    const shell = document.getElementById('teaser-shell');
-    const video = document.getElementById('teaser');
-    const controls = document.getElementById('feature-controls');
-    const meta = document.getElementById('feature-meta');
-    const label = document.getElementById('feature-label');
-    const dots = document.getElementById('feature-dots');
-    const replay = document.getElementById('replay');
-    const sound = document.getElementById('sound');
-    const skip = document.getElementById('skip');
-    const playIntro = document.getElementById('play-intro');
-    const youtubeFrame = document.getElementById('youtube-frame');
-    const youtubeWatch = document.getElementById('youtube-watch');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const background = [...document.querySelectorAll('header, nav, main > .wrap, footer')];
-    let index = 0;
-    let stage = 'idle';
-    let fallbackTimer;
-    let pausedGuard;
-    let introWatchdog;
-    let previousOverflow = '';
-    let seen = false;
-    try { seen = sessionStorage.getItem(SEEN_KEY) === '1'; } catch (_) {}
-    const setSeen = () => { try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (_) {} };
-
-    // Register all slides dynamically; add a new slide above with a data-label to add a dot.
-    slides.forEach((slide, i) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'feature-dot';
-        button.setAttribute('aria-label', 'Show ' + slide.dataset.label);
-        button.addEventListener('click', () => showSlide(i));
-        dots.appendChild(button);
-    });
-
-    function showSlide(next) {
-        if (stage !== 'idle') return;
-        index = (next + slides.length) % slides.length;
-        if (index !== 0) video.pause();
-        if (slides[index].id !== 'slide-youtube') youtubeFrame.replaceChildren();
-        slides.forEach((slide, i) => { slide.hidden = i !== index; });
-        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
-        label.textContent = slides[index].dataset.label;
-        if (slides[index].id === 'slide-youtube' && !youtubeFrame.firstChild) {
-            const id = FEATURED_YOUTUBE.trim();
-            if (/^[\w-]{11}$/.test(id)) {
-                const iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
-                iframe.title = 'Featured YouTube video from Adoriorrttv';
-                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-                iframe.allowFullscreen = true;
-                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-                youtubeFrame.appendChild(iframe);
-                youtubeWatch.href = 'https://www.youtube.com/watch?v=' + id;
-            } else {
-                const link = document.createElement('a');
-                link.href = 'https://www.youtube.com/@Adoriorrttv';
-                link.textContent = "Explore Adori's YouTube channel";
-                youtubeFrame.appendChild(link);
-            }
-        }
-    }
-    document.getElementById('previous-feature').addEventListener('click', () => showSlide(index - 1));
-    document.getElementById('next-feature').addEventListener('click', () => showSlide(index + 1));
-    carousel.addEventListener('keydown', event => {
-        if (stage !== 'idle' || event.target.closest('video, iframe, input, textarea')) return;
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-            event.preventDefault();
-            showSlide(index + (event.key === 'ArrowRight' ? 1 : -1));
-        }
-    });
-
-    function setSound(enabled) {
-        video.muted = !enabled;
-        sound.textContent = enabled ? 'Mute' : 'Sound on';
-        sound.setAttribute('aria-pressed', String(enabled));
-    }
-
-    function restoreDocked() {
-        clearTimeout(fallbackTimer);
-        clearTimeout(pausedGuard);
-        clearTimeout(introWatchdog);
-        stage = 'idle';
-        shell.classList.remove('is-intro', 'is-docking');
-        ['top', 'left', 'width', 'height'].forEach(property => shell.style.removeProperty(property));
-        shell.removeAttribute('role');
-        shell.removeAttribute('aria-modal');
-        shell.removeAttribute('aria-label');
-        document.body.classList.remove('intro-active');
-        document.body.style.overflow = previousOverflow;
-        background.forEach(el => { el.inert = false; });
-        video.poster = "assets/teaser-poster.jpg";
-        video.controls = true;
-        controls.hidden = false;
-        meta.hidden = false;
-        replay.hidden = false;
-        showSlide(0);
-        replay.focus({preventScroll: true});
-    }
-
-    function finishIntro(skipped = false) {
-        if (stage !== 'playing') return;
-        stage = 'docking';
-        clearTimeout(pausedGuard);
-        clearTimeout(introWatchdog);
-        setSeen();
-        video.pause();
-        if (skipped && Number.isFinite(video.duration)) {
-            video.currentTime = Math.max(0, video.duration - 0.12);
-        }
-        const target = slides[0].getBoundingClientRect();
-        const open = shell.getBoundingClientRect();
-        shell.style.top = open.top + 'px';
-        shell.style.left = open.left + 'px';
-        shell.style.width = open.width + 'px';
-        shell.style.height = open.height + 'px';
-        shell.classList.add('is-docking');
-        shell.classList.remove('is-intro');
-        if (reduceMotion.matches) { restoreDocked(); return; }
-        // Commit the existing full-screen geometry, then animate down to its real slide.
-        shell.getBoundingClientRect();
-        requestAnimationFrame(() => {
-            shell.style.top = target.top + 'px';
-            shell.style.left = target.left + 'px';
-            shell.style.width = target.width + 'px';
-            shell.style.height = target.height + 'px';
-        });
-        fallbackTimer = setTimeout(restoreDocked, 1100);
-    }
-    video.addEventListener('ended', () => {
-        if (stage === 'playing') finishIntro();
-        else replay.hidden = false;
-    });
-    video.addEventListener('error', () => {
-        if (stage === 'playing') finishIntro(true);
-    });
-    video.addEventListener('playing', () => {
-        playIntro.hidden = true;
-        if (stage === 'idle') replay.hidden = true;
-    });
-    video.addEventListener('pause', () => {
-        if (stage === 'idle') replay.hidden = false;
-    });
-    // A stalled or blocked autoplay must never trap a visitor behind the intro.
-    video.addEventListener('waiting', () => {
-        if (stage === 'playing') {
-            clearTimeout(pausedGuard);
-            pausedGuard = setTimeout(() => { if (stage === 'playing' && video.readyState < 3) playIntro.hidden = false; }, 2500);
-        }
-    });
-    skip.addEventListener('click', () => finishIntro(true));
-    sound.addEventListener('click', () => {
-        setSound(video.muted);
-        video.play().catch(() => { if (stage === 'playing') playIntro.hidden = false; });
-    });
-    playIntro.addEventListener('click', () => {
-        setSound(true);
-        video.play().then(() => { playIntro.hidden = true; }).catch(() => { playIntro.hidden = false; });
-    });
-    replay.addEventListener('click', () => {
-        video.currentTime = 0;
-        setSound(true);
-        video.play().catch(() => { replay.hidden = false; });
-    });
-    document.addEventListener('keydown', event => {
-        if (stage !== 'playing') return;
-        if (event.key === 'Escape') { event.preventDefault(); finishIntro(true); }
-        else if (event.key === 'Tab') {
-            const active = [sound, skip, playIntro].filter(button => !button.hidden);
-            const i = active.indexOf(document.activeElement);
-            event.preventDefault();
-            active[(i + (event.shiftKey ? -1 + active.length : 1)) % active.length].focus();
-        }
-    });
-    function startIntro() {
-        stage = 'playing';
-        previousOverflow = document.body.style.overflow;
-        document.body.classList.add('intro-active');
-        document.body.style.overflow = 'hidden';
-        background.forEach(el => { el.inert = true; });
-        window.scrollTo(0, 0);
-        shell.classList.add('is-intro');
-        shell.setAttribute('role', 'dialog');
-        shell.setAttribute('aria-modal', 'true');
-        shell.setAttribute('aria-label', 'Cinematic introduction');
-        video.controls = false;
-        video.removeAttribute("poster"); // Do not spoil the ending while the intro loads.
-        setSound(false);
-        skip.focus({preventScroll: true});
-        video.play().catch(() => { if (stage === 'playing') playIntro.hidden = false; });
-        introWatchdog = setTimeout(() => { if (stage === 'playing') finishIntro(true); }, 60000);
-    }
-    showSlide(0);
-    if (!seen && !reduceMotion.matches && !location.hash) {
-        startIntro();
-    } else {
-        controls.hidden = false;
-        meta.hidden = false;
-        replay.hidden = false;
-        showSlide(1);
-    }
-})();
-</script>
+<script src="assets/home-carousel.js"></script>
 
 </body>
 </html>
